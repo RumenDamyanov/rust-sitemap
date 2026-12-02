@@ -3,6 +3,12 @@ name: Publish to crates.io
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, such as v0.1.0-beta.1
+        required: true
+        type: string
 
 env:
   CARGO_TERM_COLOR: always
@@ -18,6 +24,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -28,11 +36,17 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Require the tag to match Cargo.toml
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          tag="${GITHUB_REF_NAME#v}"
+          tag="${RELEASE_TAG#v}"
+          if [ -z "$tag" ]; then
+            echo "A release tag is required."
+            exit 1
+          fi
           if [ "$tag" != "$version" ]; then
-            echo "Release tag ${GITHUB_REF_NAME} does not match Cargo.toml version ${version}"
+            echo "Release tag ${RELEASE_TAG} does not match Cargo.toml version ${version}"
             exit 1
           fi
 
@@ -51,9 +65,11 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 
       - name: Summary
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          echo "## Published to crates.io" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- **Crate**: rumenx-sitemap" >> $GITHUB_STEP_SUMMARY
-          echo "- **Version**: ${{ github.event.release.tag_name }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **URL**: https://crates.io/crates/rumenx-sitemap" >> $GITHUB_STEP_SUMMARY
+          echo "## Published to crates.io" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Crate**: rumenx-sitemap" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Version**: ${RELEASE_TAG}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **URL**: https://crates.io/crates/rumenx-sitemap" >> "$GITHUB_STEP_SUMMARY"

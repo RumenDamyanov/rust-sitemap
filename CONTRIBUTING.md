@@ -37,6 +37,6 @@ Use a conventional commit: `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`
 
 ## Releases
 
-Do not publish with a bare `cargo publish` from a laptop. Push a GitHub Release whose tag is `vX.Y.Z` or `X.Y.Z`. The version after an optional `v` must equal `version` in `Cargo.toml`. The publish workflow checks formatting, Clippy, and tests, then publishes `rumenx-sitemap`.
+Do not publish with a bare `cargo publish` from a laptop. Push a GitHub Release whose tag is `vX.Y.Z` or `X.Y.Z`. The version after an optional `v` must equal `version` in `Cargo.toml`. The publish workflow checks formatting, Clippy, and tests, then publishes `rumenx-sitemap`. A pre-release can be published from the Actions tab: run **Publish to crates.io** and enter the existing tag.
 
 The wiki under `wiki/` is gitignored. Edit `wiki/pages/` and check it with `wiki/scripts/update-wiki.sh`. Publish only after the GitHub wiki repository exists.
