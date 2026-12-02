@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0-beta.1
 
-First release of `rumenx-sitemap`.
+First beta of `rumenx-sitemap`.
 
 - XML, plain text, HTML, and Google News output
 - Sitemap index documents

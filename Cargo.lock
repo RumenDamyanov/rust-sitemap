@@ -311,7 +311,7 @@ dependencies = [
 
 [[package]]
 name = "rumenx-sitemap"
-version = "0.1.0"
+version = "0.1.0-beta.1"
 dependencies = [
  "chrono",
  "thiserror",

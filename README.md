@@ -44,7 +44,7 @@ A Rust feed crate is not published yet. These PHP packages are separate projects
 
 ```toml
 [dependencies]
-rumenx-sitemap = "0.1"
+rumenx-sitemap = "0.1.0-beta.1"
 ```
 
 ## XML sitemap
@@ -151,7 +151,7 @@ make coverage
 
 `make quality` checks formatting, runs Clippy with warnings denied, and runs the tests. Coverage uses `cargo-tarpaulin`. `make audit` uses `cargo-audit`.
 
-Publishing happens from a GitHub Release. The tag is `v0.1.0` or `0.1.0`, and the version after an optional `v` must match `Cargo.toml`. A bare tag push does not publish the crate.
+Publishing happens from a GitHub Release. The tag is `v0.1.0-beta.1` or `0.1.0-beta.1`, and the version after an optional `v` must match `Cargo.toml`. A bare tag push does not publish the crate.
 
 ## License
 
