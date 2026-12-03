@@ -30,9 +30,14 @@ These packages generate sitemaps. Their call shapes differ, and this README says
 - RSS, ROR RDF, mobile sitemaps, and JSON sitemaps are not in 0.1.
 - There is no Laravel, Symfony, Axum, or Gin adapter. The caller owns the response.
 
-## Related Rust crate
+## Rust crates
 
-[rust-feed](https://github.com/RumenDamyanov/rust-feed) builds RSS 2.0, Atom 1.0, and JSON Feed 1.1. It is the Rust feed crate in this set, and it has its own API.
+These crates build documents. Each one has its own API.
+
+- [rust-feed](https://github.com/RumenDamyanov/rust-feed) — RSS 2.0, Atom 1.0, and JSON Feed 1.1
+- [rust-calendar](https://github.com/RumenDamyanov/rust-calendar) — iCalendar events
+- [rust-vcard](https://github.com/RumenDamyanov/rust-vcard) — vCard 3.0 and 4.0
+- [rust-seo](https://github.com/RumenDamyanov/rust-seo) — meta tags, JSON-LD, and a deterministic score
 
 These PHP packages are separate projects:
 
