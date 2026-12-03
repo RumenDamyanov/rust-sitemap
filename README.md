@@ -6,7 +6,6 @@
 [![codecov](https://codecov.io/gh/RumenDamyanov/rust-sitemap/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/rust-sitemap)
 [![crates.io](https://img.shields.io/crates/v/rumenx-sitemap.svg)](https://crates.io/crates/rumenx-sitemap)
 [![docs.rs](https://docs.rs/rumenx-sitemap/badge.svg)](https://docs.rs/rumenx-sitemap)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
 `rumenx-sitemap` builds sitemap documents in Rust. It writes XML, plain text, HTML, and Google News, plus a sitemap index. It checks every URL and priority when you add an item. It does not open sockets and it does not depend on a web framework. Your application writes the HTTP response.
 
@@ -31,9 +30,11 @@ These packages generate sitemaps. Their call shapes differ, and this README says
 - RSS, ROR RDF, mobile sitemaps, and JSON sitemaps are not in 0.1.
 - There is no Laravel, Symfony, Axum, or Gin adapter. The caller owns the response.
 
-## Related work
+## Related Rust crate
 
-A Rust feed crate is not published yet. These PHP packages are separate projects:
+[rust-feed](https://github.com/RumenDamyanov/rust-feed) builds RSS 2.0, Atom 1.0, and JSON Feed 1.1. It is the Rust feed crate in this set, and it has its own API.
+
+These PHP packages are separate projects:
 
 - [php-feed](https://github.com/RumenDamyanov/php-feed)
 - [php-calendar](https://github.com/RumenDamyanov/php-calendar)
