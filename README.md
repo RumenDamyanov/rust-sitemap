@@ -38,6 +38,8 @@ These crates build documents. Each one has its own API.
 - [rust-calendar](https://github.com/RumenDamyanov/rust-calendar) — iCalendar events
 - [rust-vcard](https://github.com/RumenDamyanov/rust-vcard) — vCard 3.0 and 4.0
 - [rust-seo](https://github.com/RumenDamyanov/rust-seo) — meta tags, JSON-LD, and a deterministic score
+- [rust-geolocation](https://github.com/RumenDamyanov/rust-geolocation) — Cloudflare country headers and language choice
+- [rust-chatbot](https://github.com/RumenDamyanov/rust-chatbot) — conversation state and a model trait
 
 These PHP packages are separate projects:
 
