@@ -43,8 +43,10 @@ These crates build documents. Each one has its own API.
 
 These PHP packages are separate projects:
 
-- [php-feed](https://github.com/RumenDamyanov/php-feed)
 - [php-calendar](https://github.com/RumenDamyanov/php-calendar)
+- [php-chatbot](https://github.com/RumenDamyanov/php-chatbot)
+- [php-feed](https://github.com/RumenDamyanov/php-feed)
+- [php-geolocation](https://github.com/RumenDamyanov/php-geolocation)
 - [php-seo](https://github.com/RumenDamyanov/php-seo)
 - [php-vcard](https://github.com/RumenDamyanov/php-vcard)
 
